@@ -9,6 +9,13 @@ the previous version's inlined stylesheet and script). Re-run
 `zensical-dirtree schema --output …` if you use tree files, and
 `zensical-dirtree install --docs-dir docs` if you set `inline_assets = false`.
 
+## [Unreleased]
+
+### Changed
+
+- The README no longer asks for `pymdownx.superfences` in `zensical.toml`
+  with Zensical 0.0.72 or later, which adds it itself when it is missing.
+
 ## [1.0.0] - 2026-10-03
 
 ### Added
@@ -52,6 +59,7 @@ First release.
   Content Security Policy, `inline_assets = false` and
   `zensical-dirtree install` copy them into `docs/` instead.
 
-[Unreleased]: https://github.com/markusritschel/zensical-dirtree/compare/v0.1.1...develop
+[Unreleased]: https://github.com/markusritschel/zensical-dirtree/compare/v1.0.0...develop
+[1.0.0]: https://github.com/markusritschel/zensical-dirtree/compare/v0.1.1...v1.0.0
 [0.1.1]: https://github.com/markusritschel/zensical-dirtree/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/markusritschel/zensical-dirtree/releases/tag/v0.1.0
