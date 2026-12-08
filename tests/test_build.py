@@ -7,9 +7,11 @@ import re
 import shutil
 import subprocess
 import sys
+from importlib.metadata import version
 from pathlib import Path
 
 import pytest
+from packaging.version import Version
 
 pytest.importorskip("zensical")
 
@@ -76,7 +78,7 @@ def test_invalid_tree_fails_the_build(site):
     assert "unknown icon 'rocket'" in result.stdout + result.stderr
 
 
-def test_missing_superfences_fails_the_build(site):
+def test_superfences_missing_from_config(site):
     config = site / "zensical.toml"
     text = config.read_text()
     text = re.sub(
@@ -84,5 +86,11 @@ def test_missing_superfences_fails_the_build(site):
     )
     config.write_text(text)
     result = build(site)
-    assert result.returncode != 0
-    assert "needs pymdownx.superfences" in result.stdout + result.stderr
+    if Version(version("zensical")) >= Version("0.0.72"):
+        # Zensical adds SuperFences itself when the config leaves it out.
+        assert result.returncode == 0, result.stdout + result.stderr
+        html = (site / "site" / "index.html").read_text()
+        assert 'class="dirtree" data-dirtree' in html
+    else:
+        assert result.returncode != 0
+        assert "needs pymdownx.superfences" in result.stdout + result.stderr
