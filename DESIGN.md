@@ -36,10 +36,14 @@ before and after `pymdownx.superfences`.
 
 **Naming any Markdown extension replaces the defaults.** Zensical uses
 `config.get("markdown_extensions", DEFAULTS)`, so one
-`[project.markdown_extensions.*]` table drops its whole default set, including
-SuperFences.
-→ Documented in the README; a `dirtree` fence without SuperFences is a clear
-build error instead of raw text.
+`[project.markdown_extensions.*]` table drops its whole default set. Before
+0.0.72 that included SuperFences; since 0.0.72 `_convert_markdown_extensions`
+(`zensical/config.py`) appends `pymdownx.superfences` whenever the config
+leaves it out.
+→ Documented in the README; a `dirtree` fence without SuperFences (older
+Zensical, or plain Python-Markdown) is a clear build error instead of raw
+text. `test_superfences_missing_from_config` checks the behaviour of whichever
+Zensical is installed.
 
 **SuperFences swallows formatter exceptions.** Any exception from a custom
 fence formatter except `SuperFencesException` is caught and the block is

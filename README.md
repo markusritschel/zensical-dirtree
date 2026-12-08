@@ -111,18 +111,22 @@ badges.gitignored = { label = "gitignored", color = "orange", indicator = true }
 badges.generated = { label = "generated", color = "amber" }
 ```
 
-Make sure that `pymdownx.superfences` is in your `[project.markdown_extensions]` section in `zensical.toml`.
+With Zensical older than 0.0.72, make sure that `pymdownx.superfences` is in
+your `[project.markdown_extensions]` section in `zensical.toml`; newer
+versions add it themselves when it is missing.
 
 
 ### Things to know:
 
 - **No `custom_fences` entry needed.** The extension registers the `dirtree`
   fence with `pymdownx.superfences` itself, in whatever order the extensions
-  are listed. SuperFences must be enabled, and the build fails with a clear
-  message if a page uses a `dirtree` fence without it.
+  are listed. SuperFences must be enabled (Zensical 0.0.72 and later always
+  enable it); otherwise the build fails with a clear message if a page uses
+  a `dirtree` fence.
 - **Naming any Markdown extension replaces Zensical's defaults.** As soon as
   `zensical.toml` contains one `[project.markdown_extensions.*]` table, Zensical
-  drops its whole built-in set (SuperFences, highlighting, admonitions, …).
+  drops its whole built-in set (highlighting, admonitions, …, and before
+  Zensical 0.0.72 also SuperFences).
   You would need to list them again. Sites created with `zensical new`, however,
   already list them all; otherwise copy the complete default list from
   [`example/zensical.toml`](https://github.com/markusritschel/zensical-dirtree/blob/main/example/zensical.toml).
